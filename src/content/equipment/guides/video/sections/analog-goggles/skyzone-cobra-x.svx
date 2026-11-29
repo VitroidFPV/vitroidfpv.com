@@ -1,0 +1,16 @@
+---
+title: Skyzone Cobra X
+url: https://www.skyzonefpv.com/collections/goggles/products/skyzone-cobra-x-v2-5-8ghz-48ch-steadyview-receiver-fpv-goggles-with-dvr
+order: 4
+color: warning
+price: $292
+image: skyzone-cobra-x.png
+tags:
+  - LCD
+  - 1280x720
+  - "50°<FOV>"
+  - 332g
+  - Mixing VRX<Video Receiver>
+---
+
+Same compact shell as the Cobra SD, but with much more powerful internals. The mixing video receiver is one of the best ones out there, and the 720p resolution makes them a great option for future digital video receivers as well. I miss the original $220 price tag, but even at the current price they're very competitive.

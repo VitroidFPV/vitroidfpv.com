@@ -1,0 +1,15 @@
+---
+title: BetaFPV VR04
+url: https://betafpv.com/products/vr04-fpv-goggles
+order: 2
+color: success
+price: $74.99
+image: betafpv-vr04.jpg
+tags:
+  - LCD
+  - 800x480
+  - 425g
+  - Single Channel VRX<Video Receiver>
+---
+
+BetaFPV's budget goggles were historically not the best, but the VR04 stepped it up quite a bit. Especially now when few decent budget choices are available, they're an attractive option. Without diversity they're okay for whooping around, if you plan on going further I'd recommend some of the other options here.

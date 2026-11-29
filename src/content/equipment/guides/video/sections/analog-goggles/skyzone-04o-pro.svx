@@ -1,0 +1,16 @@
+---
+title: Skyzone 04o Pro
+url: https://www.skyzonefpv.com/products/skyzone-sky04o-pro-oled-screen-fpv-goggle-with-1280-720-resolution-and-5-8g-receiver
+order: 5
+color: error
+price: $477
+image: skyzone-04o-pro.jpg
+tags:
+  - OLED
+  - 1280x720
+  - "42°<FOV>"
+  - 262g
+  - Mixing VRX<Video Receiver>
+---
+
+Quite a jump in cost for the first slimline goggles on this list but the 04o Pro are probably the best analog goggles before the price climbs way up to $700+. They have the same mixing video receiver as the Cobra X, and fancier OLED displays that are ready for analog and future digital video receiver expansion.

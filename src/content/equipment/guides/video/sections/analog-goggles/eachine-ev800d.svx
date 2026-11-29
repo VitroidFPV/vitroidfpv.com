@@ -1,0 +1,16 @@
+---
+title: Eachine EV800D
+url: https://pl.banggood.com/Eachine-EV800D-FPV-Goggles-5_8GHz-40CH-FPV-Goggles-5-inch-800x480-HD-DVR-Diversity-Dual-RX5808-PRO-Receiver-Removable-Screen-with-Battery-for-FPV-Drone-Racing-p-1180354.html
+order: 1
+color: success
+price: $130
+image: eachine-ev800d.jpg
+tags:
+  - LCD
+  - 800x420
+  - "82°<FOV>"
+  - 362g
+  - True Diversity<Receiver Type>
+---
+
+These have been an entry-level staple since before I got into the hobby. Still the best option below the ~$150 mark, even though the price climbed up a bit from the $110 that I remember. Be wary of clones, legit ones will have Eachine branding, and are only available on Banggood.

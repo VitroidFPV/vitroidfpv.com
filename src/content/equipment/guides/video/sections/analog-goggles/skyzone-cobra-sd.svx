@@ -1,0 +1,16 @@
+---
+title: Skyzone Cobra SD
+url: https://www.skyzonefpv.com/products/skyzone-lcd-screen-cobra-sd-fpv-goggle-with-diversity-receiver
+order: 3
+color: warning
+price: $219
+image: skyzone-cobra-sd.webp
+tags:
+  - LCD
+  - 800x480
+  - "50°<FOV>"
+  - 332g
+  - True Diversity VRX<Video Receiver>
+---
+
+These used to be $149 at launch. At $219 they're a much harder sell. But given the consistent supply (unlike VR04), no significant cloning efforts (unlike EV800D), a very small footprint (at least for box goggles), and a proper module bay, they'd be my minimum pick for a fully futureproof setup.
