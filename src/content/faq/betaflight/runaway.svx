@@ -2,9 +2,11 @@
 title: The drone keeps flipping after takeoff!
 order: 8
 ---
-You can be glad it's only flipping, and not flying away. Nowadays, the flight controller will detect any unexpected movement, and in most cases, it will immediately shut the motors down. In the past, this could lead to a runaway/flyaway situation.
+
+You can be glad it's only flipping, and not flying away. In the past, this could lead to a runaway/flyaway situation - nowadays the flight controller will detect any unexpected movement, and in most cases immediately shut the motors down.
 
 It can happen for a multitude of reasons, most of which can be summed up as "something isn't spinning like it should":
+
 - The motors aren't spinning in the direction that the flight controller expects them to spin in.
 - The motors aren't where the flight controller expects them to be.
 - The propellers aren't installed correctly based on how the motors spin.
