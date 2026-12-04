@@ -9,7 +9,9 @@ visible: true
 
 Just as you were maybe starting to remember the full part number of the ICM-42688-P, it seems to have disappeared off the face of the earth, and all sorts of keyboard-smash-sounding options are being substituted by different manufacturers, with varying degrees of success. *Wtf happened? How do I make sense of all this? And how can I avoid an unfliable setup when buying a new FC?*
 
-All very good questions. But to understand the current situation of IMU usage in Betaflight, it's important to learn at least a little bit of the history, as it has a nasty habit of repeating itself.
+All very good questions. As someone who designs their own flight controllers and reviews designs from other manufacturers as a member of the Betaflight dev team, I'd like to think that I can answer them pretty well here.
+
+But to understand the current situation of IMU usage in Betaflight, it's important to learn at least a little bit of the history, as it has a nasty habit of repeating itself.
 
 (As an additional challenge, take a shot every time you read "IMU".)
 
