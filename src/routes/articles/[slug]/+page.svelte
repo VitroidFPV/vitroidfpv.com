@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PageWrapper from "$components/PageWrapper.svelte"
+	import SupportMe from "$components/SupportMe.svelte"
 	import ArticleDate from "$components/content/ArticleDate.svelte"
 	import { onMount } from "svelte"
 
@@ -264,11 +265,14 @@
 					</nav>
 				{/if}
 			</aside>
-			<div
-				class="md article-prose prose min-w-0"
-				use:collectHeadings
-			>
-				<ArticleContent />
+			<div class="min-w-0">
+				<div
+					class="md article-prose prose"
+					use:collectHeadings
+				>
+					<ArticleContent />
+				</div>
+				<SupportMe />
 			</div>
 		</div>
 	{/key}

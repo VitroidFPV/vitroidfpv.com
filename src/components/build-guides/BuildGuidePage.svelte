@@ -8,6 +8,7 @@
 	import PartCard from "$components/build-guides/PartCard.svelte"
 	import SectionHeading from "$components/build-guides/SectionHeading.svelte"
 	import PageWrapper from "$components/PageWrapper.svelte"
+	import SupportMe from "$components/SupportMe.svelte"
 	import { buildGuideAccentValues } from "$lib/build-guides/theme"
 	import type {
 		BuildGuide,
@@ -247,6 +248,9 @@
 				{guideSlug}
 				sections={guideSections}
 			/>
+		{/if}
+		{#if guideRoot === "builds"}
+			<SupportMe />
 		{/if}
 	</div>
 </PageWrapper>
