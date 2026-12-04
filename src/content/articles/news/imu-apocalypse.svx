@@ -1,0 +1,147 @@
+---
+title: The (2nd) IMU Apocalypse
+description: Long ago, the IMU nations lived together in harmony. Then, everything changed when Google and Meta attacked.
+author: Vitroid
+image: imu-apocalypse-thumbnail.png
+date: 2026-12-04T20:24:19.289Z
+visible: true
+---
+
+Just as you were maybe starting to remember the full part number of the ICM-42688-P, it seems to have disappeared off the face of the earth, and all sorts of keyboard-smash-sounding options are being substituted by different manufacturers, with varying degrees of success. *Wtf happened? How do I make sense of all this? And how can I avoid an unfliable setup when buying a new FC?*
+
+All very good questions. But to understand the current situation of IMU usage in Betaflight, it's important to learn at least a little bit of the history, as it has a nasty habit of repeating itself.
+
+(As an additional challenge, take a shot every time you read "IMU".)
+
+# How did we get here?
+
+Many, many years ago, the choice of an IMU barely mattered, and/or barely anyone actually cared. The widely used TDK InvenSense MPU-6000 was in 99% of all the FCs on the market, and for pretty good reason. It performs very well, is reliable, and isn't all that sensitive to noise. Of course, there were other options around that time, but few manufacturers wanted to deviate from the well-known norm.
+
+When Betaflight moved to F4 and F7 platforms, suddenly running IMUs at 32 kHz became all the rage. A bunch of different IMUs - like the MPU-6500/MPU-9250 and the ICM-206xx series - were added to chase the performance ceiling, if there ever was one. *I mean, it makes sense, right? Faster IMUs mean higher performance, a smoother/faster feeling quad, and a better pilot.*
+
+As it would turn out, not really. All the added speed came at the cost of higher sensitivity to noise (requiring additional filtering) and higher CPU load. Running IMUs at 32 kHz quickly fell out of favor in Betaflight, and once again we were back to the MPU-6000.
+
+So what do you do when the beloved, trusty MPU-6000 becomes nearly impossible to source?
+
+# The 2020-22 Situation is Crazy
+
+A lot happened in 2020-2022, as I'm sure we all remember. One of the many important events was the global chip shortage, which affected FPV much like all the other industries. Its major impact on FPV was centered around MCU availability and price, making even basic F405 MCUs jump to 3–5 times their original price. Betaflight eventually added support for newer MCUs, which weren't as affected by the shortage.
+
+The same was also happening with IMUs, maybe a bit more subtly. It wasn't as sudden as the MCU shortage, but it was still a big problem. In 2022, Betaflight added a couple of new IMU drivers - Bosch BMI270, TDK InvenSense ICM-42605/ICM-42688-P, and STM LSM6DSO - to alleviate the pressure that manufacturers were under. With the MPU-6000 officially becoming end-of-life in 2023, it put even more pressure on manufacturers to move on to something else, and so that year many pilots got to see all the new options in action for the first time.
+
+# The new stuff sucked (for a while)
+
+After the first few months of these new IMUs being in pilots' hands, many noticed that they didn't fly very well. *Why would the Betaflight devs do this to us? Why add something that flies this bad?*
+
+They didn't fly too badly during development. Dedicated sample boards performed well. It was the stuff that was actually on the market that was far from perfect.
+
+The reason wasn't just people being used to the way that old IMUs ran (even though it may have played a role). It was down to the manufacturers that were too used to the old ways of doing things. The ICM-42688-P is a very good IMU, but it required more attention to how it was powered, unlike the MPU-6000, which didn't require nearly as much care. Turns out that slapping a new IMU on the same exact design that previously housed older IMUs wasn't a good idea.
+
+# It doesn't suck anymore
+
+As connections between the Betaflight team and the different manufacturers grew stronger, manufacturers started to implement the necessary changes to make these new IMUs work as expected. Even after these changes, many people were understandably pretty wary about these new options for a while (some still are to this day, less understandably). But it was slowly starting to improve.
+
+After the power requirements were settled and there was stricter oversight of what the manufacturers were doing, the ICM-42688-P settled as the best option after a while. The BMI270 performance is a little bit behind, but it's still a good option, especially for inexpensive boards.
+
+If you are one of the people who strictly stick to the MPU-6000, I can confidently tell you that you're just paying extra for dead-end hardware for no reason. There really is nothing wrong with the ICM-42688-P nowadays.
+
+# History repeats itself (kinda)
+
+Foreshadowing is a useful literary device. It often occurs in real life too, though.
+
+We had a good run with the ICM-42688-P and BMI270 for a while. With the releases of Betaflight 2025.12 and 2026.6, a bunch of new IMUs were added, mostly used for testing purposes and ongoing development. It's a long list, but for our purposes, let's keep the LSM6DSV16X and ICM-42622-P in mind. They popped up every now and then on consumer-facing FCs, but they were mostly seen on development boards. Everyone rightfully stuck with the ICM-42688-P.
+
+So what do you do when the new standard IMU that everyone moved to suddenly disappears from the shelves? How does that even happen?
+
+If you didn't have a reason to dislike Meta and Google until now, you probably will. Seemingly caused by another big push into wearable technology, no doubt with a heavy tailwind of "AI", the demand for IMUs spiked. TDK can't control their supply lines, and so our new favorite IMU is suddenly impossible to buy for a sane price.
+
+This was a lot more sudden than the IMU supply issues during the shortage of the early twenties. It sent every manufacturer running amok, trying to substitute the suddenly impossible-to-source IMUs with any available alternative. *And would you look at that, Betaflight has a bunch of alternative drivers for IMUs that we can actually buy. Surely we can just use those instead.*
+
+# When development hardware is forced into production
+
+Every manufacturer dealt with the sudden supply dip slightly differently. Some had a lot of existing stock to ride it out, but others scrambled to find replacements as quickly as possible. Many of the new IMUs had the same footprint and pinout as the ICM-42688-P, so it was easy to swap them in. Not long after, the market was flooded with FCs using a variety of IMUs that were only used for development up until that point. A lot of them were IMUs from TDK, all pretty similar to the ICM-42688-P, so it was almost trivial to swap them in. And for a little while that seemed to be the most common solution. But the shortage soon started affecting those too.
+
+## LSM6DSV16X, allowed or not?
+
+Our main "antagonist" is the STM LSM6DSV16X. It was one of the first "new gen" IMUs to be added to Betaflight, landing a year before many of the others. But even with a year-long lead, it just wasn't performing very well, no matter what we did.
+
+The way that many went about adding these IMUs to their FCs wasn't exactly kosher either. I won't get into the details of how Betaflight targets work. Just know that there's a central official repository that contains configuration files for all the targets, and each of those files contains info about what hardware is on the board and how it's all connected.
+
+When a manufacturer wants to add a new sensor to their FC, they have to make a pull request which has to be approved by the Betaflight maintainers, or they ask for it to be added and that request is reviewed internally. A couple of targets already had the LSM6DSV16X defined for development and testing, specifically agreed upon by the developers. Many manufacturers asked for the LSM6DSV16X to be added to their targets based on the ones that already had it defined, but for obvious reasons (to us at least), those requests were swiftly rejected.
+
+But it was still available as a define, in a package compatible with the ICM-42688-P, so whether we liked it or not (definitely not), it ended up being used to replace the ICM-42688-P in FCs anyway before we could do anything about it. Undeterred by not having the defines added officially, many ended up building custom versions of the firmware with the LSM6DSV16X defined on top of development releases.
+
+## Not quite test boards
+
+That would have been fine if it was only used for their own internal testing like some promised, but one way or another, these boards started making their way to customers. Suspiciously enough, next to the FCs came dedicated warnings about the LSM6DSV16X being totally fine and Betaflight just not supporting it yet. Not something that would be typical of a small internal testing run in my opinion.
+
+<div class="article-image-grid grid gap-4 lg:grid-cols-2">
+
+<figure>
+	<img src="/uploads/articles/imu-apocalypse/betafpv-lsm6dsv16x-warning-facebook.jpg" alt="" loading="lazy" />
+	<figcaption>BetaFPV IMU notice (Facebook)</figcaption>
+</figure>
+
+<figure>
+	<img src="/uploads/articles/imu-apocalypse/betafpv-lsm6dsv16x-warning-product.jpg" alt="" loading="lazy" />
+	<figcaption>BetaFPV IMU notice (Product page)</figcaption>
+</figure>
+
+<figure>
+	<img src="/uploads/articles/imu-apocalypse/betafpv-lsm6dsv16x-warning-card.jpg" alt="" loading="lazy" />
+	<figcaption>BetaFPV IMU notice (Product card)</figcaption>
+</figure>
+
+</div>
+
+## Official response
+
+This was not a case of Betaflight failing to catch up to the latest IMU developments and the manufacturers needing to run ahead of the curve. Betaflight had drivers for the LSM6DSV16X for like 2 years before it was ever used on these boards. It was just rejected for usage on their targets.
+
+Some manufacturers at least gave buyers the choice of which IMU their FC would have, but some just shipped randomly. Despite the many assurances of the hardware being tested to perform well and not affecting flight performance, that was very far from the truth. Many users reported these boards in the Betaflight communities as flying very poorly and losing IMU functionality when flashing firmware because the actual target in the repository didn't have the required drivers defined.
+
+It got bad enough that an official announcement was made across the Betaflight communities:
+
+> Just a heads-up from the team regarding new gyros appearing on hardware. Because TDK is experiencing supply chain issues, we have been working directly with STMicroelectronics to test new replacements for the ICM series gyros.
+>
+> The currently recommended gyros are the ICM-42688p, ICM-42622p, LSM6DSV32X, and LSM6DSK320X. We are also temporarily allowing manufacturers to use the BMI270 again, though we still don't recommend it.
+>
+> However, we absolutely do not recommend the LSM6DSV16X, and will not add target support for it. This gyro has massive issues with electrical noise. Despite over a year of testing and tweaking settings with direct support from STMicroelectronics, we couldn't make it usable. I personally approached all the big brands to dissuade them from using it, but some ignored the advice and are shipping them anyway.
+>
+> If you receive a flight controller with the LSM6DSV16X gyro, send it back for a replacement or a refund. The extreme oversensitivity to electrical noise is something we cannot fix in software, making them entirely unsuitable for AIOs and FCs.
+>
+> Thanks,
+> sugarK and the Betaflight team
+
+# Happy ending
+
+Despite the trouble that the LSM6DSV16X caused, it's not all bad. Even though the supposed "test runs" turned out to not really be just tests, they do seem to have been in small quantities. BetaFPV removed all LSM6DSV16X usage across their current products even if it took some persuasion, and other manufacturers are doing the same.
+
+There are good alternatives to the ICM-42688-P, even from the same family as the LSM6DSV16X. The Betaflight team worked directly with STM on support for the LSM6DSK320X, so closely that for a day or two, the only result for it on the entirety of Google was a pull request on the Betaflight repository. It performs really well and is a great alternative to the ICM-42688-P. And surprisingly enough, the LSM6DSV32X, which should by all means be just a version of the LSM6DSV16X with a higher acceleration range, is performing pretty well too in early tests.
+
+While the ICM-42688-P is still very hard to source, its surrounding family is starting to recover again. The ICM-42622-P, ICM-42605, ICM-45686, and ICM-42686-P are decent options. Of those, LCSC listed the ICM-42605, ICM-45686, and ICM-42686-P for less than the ICM-42688-P when I checked. Another surprising contender is the Bosch BMI423. The older BMI270 isn't really a high-performance IMU, but the recently introduced BMI423 is shaping up to be a good alternative once it becomes widely available.
+
+## What the IMUs cost
+
+Prices in USD per chip for orders of 1 or 100 at the time of writing on December 4, 2026. A 100-chip order uses the highest published tier that applies.
+
+If you're reading this from the future, I hope the prices have changed for the better.
+
+<div class="imu-price-table">
+
+| IMU         | DigiKey                                                                                                                                                                                                                           | LCSC                                                                                                               |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| ICM-42688-P | [$4.86](https://www.digikey.com/en/products/detail/tdk-invensense/ICM-42688-P/10824934) <small>$3.66 at 100</small> <small>out of stock</small>                                                                                   | [$25.04](https://www.lcsc.com/product-detail/C1850418.html) <small>$23.70 at 100 (30+ tier)</small>                |
+| LSM6DSV16X  | [$5.75](https://www.digikey.com/en/products/detail/stmicroelectronics/LSM6DSV16XTR/16841485) <small>$4.34 at 100</small>                                                                                                          | [$2.89](https://www.lcsc.com/product-detail/C5267406.html) <small>$2.05 at 100</small>                             |
+| LSM6DSV32X  | [$6.18](https://www.digikey.com/en/products/detail/stmicroelectronics/LSM6DSV32XTR/21700730?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLJANjICYBOMgFmoF9Gg) <small>$4.66 at 100</small>                                                   | [$3.46](https://www.lcsc.com/product-detail/C22461202.html) <small>$2.40 at 100</small>                            |
+| LSM6DSK320X | [$9.17](https://www.digikey.com/en/products/detail/stmicroelectronics/LSM6DSK320XTR/29815825) <small>$7.03 at 100</small> <small>out of stock</small>                                                                             | [$5.39](https://www.lcsc.com/product-detail/C53025794.html) <small>$3.69 at 100</small> <small>15 in stock</small> |
+| ICM-42622-P | <small>No listing found</small>                                                                                                                                                                                                   | <small>No listing found</small>                                                                                    |
+| ICM-42605   | [$3.78](https://www.digikey.com/en/products/detail/tdk-invensense/ICM-42605/9953675) <small>$2.82 at 100</small> <small>out of stock</small>                                                                                      | [$12.14](https://www.lcsc.com/product-detail/C2655099.html) <small>$8.37 at 100</small>                            |
+| ICM-45686   | [$5.26](https://www.digikey.com/en/products/detail/tdk-invensense/ICM-45686/24374985) <small>$3.97 at 100</small> <small>out of stock</small>                                                                                     | [$8.46](https://www.lcsc.com/product-detail/C22459454.html) <small>$5.79 at 100</small>                            |
+| ICM-42686-P | [$5.20](https://www.digikey.com/en/products/detail/tdk-invensense/ICM-42686-P/26813179) <small>$3.93 at 100</small> <small>out of stock</small>                                                                                   | [$8.19](https://www.lcsc.com/product-detail/C19191783.html) <small>$7.70 at 100</small> <small>1 in stock</small>  |
+| BMI270      | [$4.48](https://www.digikey.com/en/products/detail/bosch-sensortec/BMI270/9974486) <small>$3.36 at 100</small>                                                                                                                    | [$2.41](https://www.lcsc.com/product-detail/C2836813.html) <small>$1.34 at 100</small>                             |
+| BMI423      | [$3.82](https://www.digikey.com/en/products/detail/bosch-sensortec/BMI423/30347984?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIcATAgLoC%2BhMYliIKkALgE4CuBxZcBELMQIgMwh6dOkA) <small>$2.85 at 100</small> <small>out of stock</small> | <small>No listing found</small>                                                                                    |
+
+</div>
+
+Who knows when/if the ICM-42688-P will be available again? But once this LSM6DSV16X mess is fully behind us, there might not even be a need for it.

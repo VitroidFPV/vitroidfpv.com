@@ -118,6 +118,42 @@
 	margin: 0;
 }
 
+.article-prose .imu-price-table {
+	@apply my-5 overflow-hidden rounded-xl border border-surface-500/25;
+
+	table {
+		@apply m-0 w-full table-fixed text-xs leading-snug sm:text-sm;
+	}
+
+	thead {
+		@apply border-surface-500/25 bg-surface-500/10;
+	}
+
+	th {
+		@apply text-surface-950-50;
+	}
+
+	:is(th, td) {
+		@apply px-2 py-2 align-top sm:px-4;
+	}
+
+	tbody tr {
+		@apply border-surface-500/25;
+	}
+
+	td:first-child {
+		@apply font-medium;
+	}
+
+	td:not(:first-child) {
+		@apply tabular-nums;
+	}
+
+	small {
+		@apply block text-xs text-surface-700-300;
+	}
+}
+
 .fancy-link {
 	@apply relative w-fit;
 
