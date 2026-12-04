@@ -108,6 +108,7 @@
 	h1={data.article.title}
 	h2={data.article.description}
 	seoPath={`/articles/${data.article.slug}`}
+	seoImage={data.article.image?.img.src}
 	ghostTitleClass="text-[8rem] md:text-[13rem]"
 >
 	{#snippet hero()}
