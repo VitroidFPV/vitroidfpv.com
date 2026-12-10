@@ -1,6 +1,7 @@
 <script lang="ts">
 	import swirl from "$lib/assets/swirl-bg.svg"
 	import Seo from "$components/Seo.svelte"
+	import PageLikes from "$components/PageLikes.svelte"
 	import type { Snippet } from "svelte"
 	let {
 		h1,
@@ -13,6 +14,7 @@
 		themeColor,
 		description,
 		hero,
+		showLikes = false,
 		children,
 		ghostTitleClass = " md:text-[24rem] text-[12rem]"
 	}: {
@@ -26,6 +28,7 @@
 		themeColor?: string
 		description?: Snippet
 		hero?: Snippet
+		showLikes?: boolean
 		children?: Snippet
 		ghostTitleClass?: string
 	} = $props()
@@ -71,6 +74,11 @@
 			<div class="prose flex max-w-3xl flex-col md:text-lg">
 				{@render description?.()}
 			</div>
+			{#if showLikes}
+				<div class="mt-2 flex items-center">
+					<PageLikes />
+				</div>
+			{/if}
 		</div>
 	{/if}
 	{@render children?.()}

@@ -1,8 +1,17 @@
-# Article likes
+# Page likes
 
-The article likes API uses a Cloudflare Worker and D1, independently of the
+Page likes use a Cloudflare Worker and D1, independently of the
 Netlify site and PostHog. The Worker, database migrations, and configuration live
-in `workers/likes/`. Frontend integration is not included yet.
+in `workers/likes/`. `PageLikes.svelte` mounts a heart button and count for the
+current pathname, resetting its state on navigation. Query strings and fragments
+do not create separate counters.
+
+Articles place the button with their metadata. Individual build and equipment
+guides and the motor tool opt in with `showLikes`, placing it below the introductory
+content through `PageWrapper` (or `ContentPage`). Other pages, including home and
+catalog roots, do not show likes. The heart has a subtle background, with a neutral
+outline before liking and a primary-colored fill afterward. Requests update
+optimistically and refresh server state after errors.
 
 ## Local development
 
@@ -17,6 +26,11 @@ The Worker runs on port 8787 with a local D1 database. Local requests never use
 production data. Stop it with Ctrl+C when finished. Localhost origins are allowed
 only by the development command; the deployed Worker accepts the production
 site's origins.
+
+The site uses `http://localhost:8787` for likes in development and the deployed
+Worker URL in production. Set `VITE_LIKES_API_URL` at build time to override it.
+If the Worker is unavailable, the counter displays a dash; clicking the heart
+retries loading. Failed writes restore the previous state and show an error toast.
 
 Run the integration tests while the local Worker is running:
 
@@ -53,18 +67,20 @@ separate Worker and D1 binding if previews need working likes.
 
 ## API and identity
 
-All requests use `/likes?page=/articles/<slug>`. `GET` reads `{ count, liked }`,
+All requests use `/likes?page=<pathname>`, such as `/`, `/faq`, or
+`/articles/<slug>`. Paths are lowercase segments containing letters, digits, or
+hyphens, with no trailing slash except for `/`. `GET` reads `{ count, liked }`,
 `PUT` adds a like, and `DELETE` removes it. Supply the browser's UUID v4 in the
 `X-Visitor-ID` header. The composite primary key prevents duplicate likes for
 the same page and visitor. Writes and their returned state run in one D1 batch
 transaction. Responses are not cached because they contain personal like state.
 
-A future client should generate and persist a random UUID v4 for anonymous visitor
-identity. Clearing that identity or changing browsers allows a new like; the API
-does not enforce one like per person. Page IDs use the article URL, so renaming an
-article slug requires migrating its `page_id` values if likes should follow it.
+The client saves a random UUID v4 in local storage as `likes-visitor`; restricted
+storage falls back to memory for the current tab. Clearing that identity or
+changing browsers allows a new like; the API does not enforce one like per person.
+Renaming a page requires migrating its `page_id` values if likes should follow it.
 
-The Worker validates article path syntax and UUIDs, uses parameterized SQL, checks
+The Worker validates page path syntax and UUIDs, uses parameterized SQL, checks
 origins, and limits writes by IP. Origins and anonymous IDs are not authentication;
 scripted clients can spoof origins or create new IDs. The rate limiter is an
 approximate limit per Cloudflare location, not a strict global abuse guarantee.

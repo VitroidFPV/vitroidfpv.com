@@ -41,7 +41,7 @@ You can preview the production build with `bun run preview`.
 
 ## Developer documentation
 
-- [Article likes](docs/likes.md): develop, test, and deploy the Cloudflare Worker
+- [Page likes](docs/likes.md): develop, test, and deploy the Cloudflare Worker
   and D1 database independently of Netlify.
 - [Content authoring](docs/content-authoring.md): add pages, home sections, FAQ
   entries, build cards, complete guides, parts, and images.

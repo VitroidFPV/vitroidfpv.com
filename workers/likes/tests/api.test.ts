@@ -19,8 +19,8 @@ integrationTest(
 	async () => {
 		const visitor = crypto.randomUUID()
 		const other = crypto.randomUUID()
-		const page = `/articles/test-${crypto.randomUUID()}`
-		const secondPage = `${page}-other`
+		const page = `/builds/test-${crypto.randomUUID()}`
+		const secondPage = `/equipment/test-${crypto.randomUUID()}`
 		async function state(method = "GET", who = visitor, where = page) {
 			const response = await request(where, who, method)
 			expect(response.status).toBe(200)
@@ -54,6 +54,28 @@ integrationTest(
 	async () => {
 		const visitor = crypto.randomUUID()
 		const page = "/articles/test-likes"
+		for (const path of [
+			"/",
+			"/faq",
+			"/articles/news-radiomaster-pocket",
+			"/tools/motors",
+			"/experiments/worley"
+		]) {
+			expect((await request(path, visitor)).status).toBe(200)
+		}
+		for (const path of [
+			"",
+			"/tools/",
+			"//tools",
+			"/tools//motors",
+			"/tools?sort=size",
+			"/tools#motors",
+			"/-tools",
+			"/tools-",
+			`/${"a".repeat(200)}`
+		]) {
+			expect((await request(path, visitor)).status).toBe(400)
+		}
 		expect(
 			(await request(page, visitor, "PUT", "https://example.com")).status
 		).toBe(403)

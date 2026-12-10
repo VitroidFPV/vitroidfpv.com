@@ -2,6 +2,7 @@
 	import PageWrapper from "$components/PageWrapper.svelte"
 	import SupportMe from "$components/SupportMe.svelte"
 	import ArticleDate from "$components/content/ArticleDate.svelte"
+	import PageLikes from "$components/PageLikes.svelte"
 	import { onMount } from "svelte"
 
 	let { data }: import("./$types").PageProps = $props()
@@ -148,6 +149,7 @@
 						date={data.article.date}
 						updated={data.article.updated}
 					/>
+					<PageLikes />
 				</div>
 			</div>
 			{#if data.article.image}

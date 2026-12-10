@@ -107,6 +107,7 @@
 </script>
 
 <ContentPage
+	showLikes
 	{metadata}
 	source="src/content/pages/tools.svx"
 	Content={PageContent}
