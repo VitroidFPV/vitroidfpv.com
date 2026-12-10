@@ -1,3 +1,5 @@
+import { fetchViewCounts } from "./views"
+
 export default {
 	async fetch(request, env): Promise<Response> {
 		const origin = request.headers.get("Origin") ?? ""
@@ -18,9 +20,41 @@ export default {
 		headers.set("Access-Control-Max-Age", "86400")
 
 		const url = new URL(request.url)
-		if (url.pathname !== "/likes") return json({ error: "Not found" }, 404)
+		if (!["/likes", "/views"].includes(url.pathname))
+			return json({ error: "Not found" }, 404)
 		if (request.method === "OPTIONS") {
 			return new Response(null, { status: 204, headers })
+		}
+		if (url.pathname === "/views") {
+			if (request.method !== "GET") {
+				headers.set("Allow", "GET, OPTIONS")
+				return json({ error: "Method not allowed" }, 405)
+			}
+			if (url.search)
+				return json({ error: "Query parameters are not supported" }, 400)
+			if (
+				!("POSTHOG_API_KEY" in env) ||
+				typeof env.POSTHOG_API_KEY !== "string" ||
+				!env.POSTHOG_API_KEY
+			) {
+				return json({ error: "Views are not configured" }, 503)
+			}
+			try {
+				const counts = await fetchViewCounts(
+					env.POSTHOG_ENDPOINT_URL,
+					env.POSTHOG_API_KEY
+				)
+				headers.set("Cache-Control", "public, max-age=60")
+				return json({ counts })
+			} catch (error) {
+				console.error(
+					JSON.stringify({
+						message: "Views request failed",
+						error: String(error)
+					})
+				)
+				return json({ error: "Views are temporarily unavailable" }, 503)
+			}
 		}
 		if (!["GET", "PUT", "DELETE"].includes(request.method)) {
 			headers.set("Allow", "GET, PUT, DELETE, OPTIONS")

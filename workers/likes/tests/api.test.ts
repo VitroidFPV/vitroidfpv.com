@@ -1,8 +1,34 @@
 import { expect, test } from "bun:test"
 
-const base = "http://localhost:8787"
+const base = process.env.LIKES_TEST_URL || "http://localhost:8787"
 const origin = "http://localhost:3000"
 const integrationTest = test.skipIf(process.env.LIKES_INTEGRATION !== "1")
+
+integrationTest(
+	"views are read-only, reject cache-busting parameters, and need no visitor ID",
+	async () => {
+		const url = `${base}/views`
+		for (const method of ["PUT", "DELETE", "POST"]) {
+			const response = await fetch(url, { method, headers: { Origin: origin } })
+			expect(response.status).toBe(405)
+			expect(response.headers.get("Cache-Control")).toBe("no-store")
+		}
+		expect(
+			(
+				await fetch(`${url}?page=/tools/motors`, {
+					headers: { Origin: origin }
+				})
+			).status
+		).toBe(400)
+		expect(
+			(await fetch(url, { headers: { Origin: "https://example.com" } })).status
+		).toBe(403)
+		expect(
+			(await fetch(url, { method: "OPTIONS", headers: { Origin: origin } }))
+				.status
+		).toBe(204)
+	}
+)
 
 function request(page: string, visitor: string, method = "GET", from = origin) {
 	const url = new URL("/likes", base)

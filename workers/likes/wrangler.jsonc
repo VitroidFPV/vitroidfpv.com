@@ -5,8 +5,10 @@
 	"account_id": "270269d3b58d5b17840c1f38acbb924b",
 	"workers_dev": true,
 	"preview_urls": false,
+	"cache": { "enabled": true },
 	"vars": {
-		"ALLOWED_ORIGINS": "https://vitroidfpv.com,https://www.vitroidfpv.com"
+		"ALLOWED_ORIGINS": "https://vitroidfpv.com,https://www.vitroidfpv.com",
+		"POSTHOG_ENDPOINT_URL": "https://us.posthog.com/api/projects/52135/endpoints/page_views/run/?version=1"
 	},
 	"d1_databases": [
 		{

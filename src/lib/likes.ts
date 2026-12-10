@@ -1,4 +1,4 @@
-import { dev } from "$app/environment"
+import { pageStatsApiUrl } from "$lib/page-stats"
 
 export type Likes = { count: number; liked: boolean }
 
@@ -25,12 +25,7 @@ export async function requestLikes(
 	method: "GET" | "PUT" | "DELETE",
 	signal: AbortSignal
 ): Promise<Likes> {
-	const base =
-		import.meta.env.VITE_LIKES_API_URL ||
-		(dev
-			? "http://localhost:8787"
-			: "https://vitroidfpv-likes.vitroid05.workers.dev")
-	const url = new URL("/likes", base)
+	const url = new URL("/likes", pageStatsApiUrl)
 	url.searchParams.set("page", page)
 	const response = await fetch(url, {
 		method,

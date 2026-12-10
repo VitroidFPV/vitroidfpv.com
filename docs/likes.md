@@ -1,5 +1,8 @@
 # Page likes
 
+The [page views integration](views.md) shares this Worker and API base URL, with
+independent loading and caching. View counts appear beside the like control.
+
 Page likes use a Cloudflare Worker and D1, independently of the
 Netlify site and PostHog. The Worker, database migrations, and configuration live
 in `workers/likes/`. `PageLikes.svelte` mounts a heart button and count for the
