@@ -1,0 +1,10 @@
+{
+	"name": "page_views",
+	"description": "Total tracked production page views by pathname since the site's launch, for public view counters.",
+	"query": {
+		"kind": "HogQLQuery",
+		"query": "SELECT\n    path(properties.$current_url) AS pathname,\n    count() AS views\nFROM events\nWHERE event = '$pageview'\n    AND timestamp >= '2021-06-01'\n    AND domain(properties.$current_url) IN ('vitroidfpv.com', 'www.vitroidfpv.com')\nGROUP BY pathname\nORDER BY views DESC\nLIMIT 5000"
+	},
+	"data_freshness_seconds": 3600,
+	"is_materialized": false
+}

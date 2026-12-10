@@ -11,7 +11,13 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"likes:dev": "bunx wrangler@4.173.1 dev --config workers/likes/wrangler.jsonc --var ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000",
+		"likes:types": "bunx wrangler@4.173.1 types workers/likes/worker-configuration.d.ts --config workers/likes/wrangler.jsonc",
+		"likes:check": "bun run likes:types && tsc -p workers/likes/tsconfig.json",
+		"likes:deploy": "bunx wrangler@4.173.1 deploy --config workers/likes/wrangler.jsonc",
+		"likes:migrate": "bunx wrangler@4.173.1 d1 migrations apply vitroidfpv-likes --config workers/likes/wrangler.jsonc",
+		"likes:test": "LIKES_INTEGRATION=1 bun test workers/likes/tests"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -38,6 +44,7 @@
 		"remark-math": "3.0.1",
 		"svelte": "^5.56.1",
 		"svelte-check": "^4.6.0",
+		"svelte-confetti": "^2.0.0",
 		"tailwindcss": "^4.3.0",
 		"typescript": "6.0.3",
 		"typescript-eslint": "^8.60.1",

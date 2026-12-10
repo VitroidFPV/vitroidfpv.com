@@ -41,6 +41,10 @@ You can preview the production build with `bun run preview`.
 
 ## Developer documentation
 
+- [Page likes](docs/likes.md): develop, test, and deploy the Cloudflare Worker
+  and D1 database independently of Netlify.
+- [Page views](docs/views.md): configure the saved PostHog endpoint and cached
+  counters served by the same Worker.
 - [Content authoring](docs/content-authoring.md): add pages, home sections, FAQ
   entries, build cards, complete guides, parts, and images.
 - [Content architecture](docs/content-architecture.md): understand loader

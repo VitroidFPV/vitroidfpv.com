@@ -5,6 +5,7 @@ node_modules
 .vercel
 .netlify
 .wrangler
+/workers/likes/worker-configuration.d.ts
 /.svelte-kit
 /build
 
@@ -15,6 +16,9 @@ Thumbs.db
 # Env
 .env
 .env.*
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 !.env.example
 !.env.test
 

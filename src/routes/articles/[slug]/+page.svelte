@@ -2,6 +2,7 @@
 	import PageWrapper from "$components/PageWrapper.svelte"
 	import SupportMe from "$components/SupportMe.svelte"
 	import ArticleDate from "$components/content/ArticleDate.svelte"
+	import PageStats from "$components/PageStats.svelte"
 	import { onMount } from "svelte"
 
 	let { data }: import("./$types").PageProps = $props()
@@ -114,7 +115,7 @@
 >
 	{#snippet hero()}
 		<div
-			class="hero relative flex w-full flex-col gap-8 p-4 pt-16 sm:p-6 sm:pt-20 xl:grid xl:grid-cols-2 xl:gap-16 xl:p-8 xl:pt-20"
+			class="hero relative flex w-full flex-col gap-8 p-4 pt-16 sm:p-6 sm:pt-20 xl:grid xl:grid-cols-[minmax(0,1fr)_min(42%,36rem)] xl:gap-16 xl:p-8 xl:pt-20"
 		>
 			<div
 				class="flex min-w-0 flex-1 flex-col gap-5 xl:justify-center xl:gap-6 xl:py-8"
@@ -148,6 +149,7 @@
 						date={data.article.date}
 						updated={data.article.updated}
 					/>
+					<PageStats />
 				</div>
 			</div>
 			{#if data.article.image}
