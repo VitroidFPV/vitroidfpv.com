@@ -7,7 +7,7 @@
 </script>
 
 {#key path}
-	<div class="inline-flex shrink-0 items-center gap-4">
+	<div class="inline-flex w-44 shrink-0 items-center gap-3 whitespace-nowrap">
 		<LikeButton {path} />
 		<ViewCount {path} />
 	</div>
