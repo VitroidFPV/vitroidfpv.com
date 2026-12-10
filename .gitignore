@@ -5,6 +5,7 @@ node_modules
 .vercel
 .netlify
 .wrangler
+/workers/likes/worker-configuration.d.ts
 /.svelte-kit
 /build
 

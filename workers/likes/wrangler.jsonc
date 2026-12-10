@@ -1,0 +1,30 @@
+{
+	"name": "vitroidfpv-likes",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-10",
+	"account_id": "270269d3b58d5b17840c1f38acbb924b",
+	"workers_dev": true,
+	"preview_urls": false,
+	"vars": {
+		"ALLOWED_ORIGINS": "https://vitroidfpv.com,https://www.vitroidfpv.com"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "vitroidfpv-likes",
+			"database_id": "6eaffa19-8be1-45f3-a34d-a0c8fa388072",
+			"migrations_dir": "migrations"
+		}
+	],
+	"ratelimits": [
+		{
+			"name": "WRITE_LIMITER",
+			"namespace_id": "2026121001",
+			"simple": { "limit": 20, "period": 60 }
+		}
+	],
+	"observability": {
+		"enabled": true,
+		"traces": { "enabled": true, "head_sampling_rate": 0.01 }
+	}
+}
