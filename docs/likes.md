@@ -5,12 +5,12 @@ independent loading and caching. View counts appear beside the like control.
 
 Page likes use a Cloudflare Worker and D1, independently of the
 Netlify site and PostHog. The Worker, database migrations, and configuration live
-in `workers/likes/`. `PageLikes.svelte` mounts a heart button and count for the
+in `workers/likes/`. `PageStats.svelte` mounts likes and view counts for the
 current pathname, resetting its state on navigation. Query strings and fragments
 do not create separate counters.
 
 Articles place the button with their metadata. Individual build and equipment
-guides and the motor tool opt in with `showLikes`, placing it below the introductory
+guides and the motor tool opt in with `showStats`, placing it below the introductory
 content through `PageWrapper` (or `ContentPage`). Other pages, including home and
 catalog roots, do not show likes. The heart has a subtle background, with a neutral
 outline before liking and a primary-colored fill afterward. Requests update

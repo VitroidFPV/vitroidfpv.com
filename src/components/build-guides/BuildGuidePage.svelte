@@ -171,7 +171,7 @@
 	seoImage={guide.seoImage}
 	primaryColor={guideAccent.primary500}
 	themeColor={guideAccent.themeColor}
-	showLikes
+	showStats
 >
 	{#snippet description()}
 		<GuideIntro />

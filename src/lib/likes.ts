@@ -47,5 +47,5 @@ export async function requestLikes(
 		typeof result.liked !== "boolean"
 	)
 		throw new Error("Likes are unavailable. Try again.")
-	return { count: result.count, liked: result.liked }
+	return result
 }

@@ -8,7 +8,6 @@
 	let { path }: { path: string } = $props()
 	let likes = $state<Likes | null>(null)
 	let pending = $state(true)
-	let needsRefresh = $state(false)
 	let error = $state("")
 	let burst = $state(0)
 	const controller = new AbortController()
@@ -32,7 +31,6 @@
 			const result = await requestLikes(path, "GET", controller.signal)
 			if (controller.signal.aborted) return
 			likes = result
-			needsRefresh = false
 		} catch {
 			if (!controller.signal.aborted) error = "Likes unavailable. Retry"
 		} finally {
@@ -42,8 +40,8 @@
 
 	async function toggle() {
 		if (pending) return
-		if (!likes || needsRefresh) return load()
-		const previous = { ...likes }
+		if (!likes || error) return load()
+		const previous = likes
 		likes = {
 			liked: !previous.liked,
 			count: previous.count + (previous.liked ? -1 : 1)
@@ -63,7 +61,6 @@
 		} catch (cause) {
 			if (controller.signal.aborted) return
 			likes = previous
-			needsRefresh = true
 			error = "Couldn't confirm your like. Retry to refresh it."
 			toastError({
 				title: error,

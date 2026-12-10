@@ -2,32 +2,18 @@
 
 Views come from PostHog's existing `$pageview` events. The site does not increment
 a separate counter. `ViewCount.svelte` displays an eye and total beside the like
-control wherever `PageLikes.svelte` is used. It loads independently of likes and
+control wherever `PageStats.svelte` is used. It loads independently of likes and
 displays a dash if analytics are unavailable.
 
 ## PostHog setup
 
-PostHog project **52135** has a saved endpoint named **`page_views`** using this
-query. To recreate it, save the same definition:
-
-```sql
-SELECT
-    path(properties.$current_url) AS pathname,
-    count() AS views
-FROM events
-WHERE event = '$pageview'
-    AND timestamp >= '2021-06-01'
-    AND domain(properties.$current_url) IN ('vitroidfpv.com', 'www.vitroidfpv.com')
-GROUP BY pathname
-ORDER BY views DESC
-LIMIT 5000
-```
+PostHog project **52135** has a saved endpoint named **`page_views`**. To recreate
+it, use the tracked [endpoint definition](../workers/likes/posthog/page-views.json).
 
 The [saved endpoint](https://us.posthog.com/project/52135/endpoints/page_views)
 is created and verified at version 1. Its one-hour freshness setting matches the
 project's reported plan refresh floor. It uses on-demand caching rather than
-scheduled materialization for this low-volume site. The definition is tracked in
-`workers/likes/posthog/page-views.json`.
+scheduled materialization for this low-volume site.
 
 Create a **project secret API key** in the project's settings with only
 **`endpoint:read`** permission. A project-restricted personal key is a fallback

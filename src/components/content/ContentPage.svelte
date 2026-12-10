@@ -11,7 +11,7 @@
 		seoTitle,
 		seoDescription,
 		seoPath,
-		showLikes = false,
+		showStats = false,
 		children
 	}: {
 		metadata: unknown
@@ -21,7 +21,7 @@
 		seoTitle?: string
 		seoDescription?: string
 		seoPath?: string
-		showLikes?: boolean
+		showStats?: boolean
 		children?: Snippet
 	} = $props()
 
@@ -34,7 +34,7 @@
 	seoTitle={seoTitle ?? pageMetadata.title}
 	seoDescription={seoDescription ?? pageMetadata.seoDescription}
 	{seoPath}
-	{showLikes}
+	{showStats}
 	{ghostTitleClass}
 >
 	{#snippet description()}
