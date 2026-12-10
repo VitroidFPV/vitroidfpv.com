@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Heart } from "@lucide/svelte"
 	import { onMount } from "svelte"
+	import { Confetti } from "svelte-confetti"
 	import { requestLikes, type Likes } from "$lib/likes"
 	import { toastError } from "$lib/toaster"
 
@@ -9,6 +10,7 @@
 	let pending = $state(true)
 	let needsRefresh = $state(false)
 	let error = $state("")
+	let burst = $state(0)
 	const controller = new AbortController()
 	const label = $derived(
 		error
@@ -54,7 +56,10 @@
 				likes.liked ? "PUT" : "DELETE",
 				controller.signal
 			)
-			if (!controller.signal.aborted) likes = result
+			if (!controller.signal.aborted) {
+				likes = result
+				if (!previous.liked && result.liked) burst += 1
+			}
 		} catch (cause) {
 			if (controller.signal.aborted) return
 			likes = previous
@@ -70,7 +75,7 @@
 	}
 </script>
 
-<div class="inline-flex shrink-0">
+<div class="relative inline-flex shrink-0">
 	<button
 		type="button"
 		onclick={toggle}
@@ -98,6 +103,29 @@
 			{likes ? likes.count.toLocaleString("en-US") : "—"}
 		</span>
 	</button>
+	{#if burst > 0}
+		{#key burst}
+			<div
+				class="pointer-events-none absolute top-1/2 left-5.5 z-10"
+				aria-hidden="true"
+			>
+				<Confetti
+					amount={18}
+					size={6}
+					duration={700}
+					x={[-0.3, 0.3]}
+					y={[0.1, 0.4]}
+					fallDistance="50px"
+					colorArray={[
+						"var(--color-primary-500)",
+						"var(--color-primary-300)",
+						"var(--color-primary-700)"
+					]}
+					disableForReducedMotion
+				/>
+			</div>
+		{/key}
+	{/if}
 	<span
 		class="sr-only"
 		role="status">{error}</span
