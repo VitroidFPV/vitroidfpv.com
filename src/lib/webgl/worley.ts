@@ -18,6 +18,7 @@ export type WorleyOptions = {
 	speed?: number
 	mode?: WorleyMode
 	enabled?: boolean
+	parallax?: number
 	pixelRatioCap?: number
 	mouseFalloff?: number
 	mouseScaleBoost?: number
@@ -177,6 +178,7 @@ export class WorleyRenderer {
 	private collectMetrics = shouldCollectMetrics()
 	private uniforms: {
 		resolution: WebGLUniformLocation
+		scrollOffset: WebGLUniformLocation
 		time: WebGLUniformLocation
 		scale: WebGLUniformLocation
 		noiseScale: WebGLUniformLocation
@@ -197,6 +199,7 @@ export class WorleyRenderer {
 	private startTime = performance.now()
 	private pixelRatio = 1
 	private pixelRatioCap = 2
+	private parallax = 0
 	private scale = 86.9
 	private noiseScale = 0.8
 	private threshold = 0.214
@@ -236,6 +239,7 @@ export class WorleyRenderer {
 		this.program = createProgram(gl, vertexShader, fragmentShader)
 
 		const resolution = gl.getUniformLocation(this.program, "u_resolution")
+		const scrollOffset = gl.getUniformLocation(this.program, "u_scroll_offset")
 		const time = gl.getUniformLocation(this.program, "u_time")
 		const scale = gl.getUniformLocation(this.program, "u_scale")
 		const noiseScale = gl.getUniformLocation(this.program, "u_noise_scale")
@@ -271,6 +275,7 @@ export class WorleyRenderer {
 
 		if (
 			!resolution ||
+			!scrollOffset ||
 			!time ||
 			!scale ||
 			!noiseScale ||
@@ -291,6 +296,7 @@ export class WorleyRenderer {
 
 		this.uniforms = {
 			resolution,
+			scrollOffset,
 			time,
 			scale,
 			noiseScale,
@@ -380,6 +386,7 @@ export class WorleyRenderer {
 		speed,
 		mode,
 		enabled,
+		parallax,
 		pixelRatioCap,
 		mouseFalloff,
 		mouseScaleBoost,
@@ -395,6 +402,7 @@ export class WorleyRenderer {
 		if (threshold !== undefined) this.threshold = threshold
 		if (speed !== undefined) this.speed = speed
 		if (mode !== undefined) this.mode = mode
+		if (parallax !== undefined) this.parallax = parallax
 		if (pixelRatioCap !== undefined) {
 			this.pixelRatioCap = Math.max(0.5, pixelRatioCap)
 		}
@@ -465,6 +473,9 @@ export class WorleyRenderer {
 			this.canvas.width,
 			this.canvas.height
 		)
+		const scrollOffset =
+			(this.parallax * window.scrollY * this.pixelRatio) / this.canvas.height
+		gl.uniform1f(this.uniforms.scrollOffset, scrollOffset)
 		gl.uniform1f(this.uniforms.time, elapsed)
 		gl.uniform1f(this.uniforms.scale, this.scale)
 		gl.uniform1f(this.uniforms.noiseScale, this.noiseScale)

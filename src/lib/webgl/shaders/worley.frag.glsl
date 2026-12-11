@@ -3,6 +3,7 @@ precision highp float;
 
 uniform vec2 u_resolution;
 uniform float u_time;
+uniform float u_scroll_offset;
 uniform float u_scale;
 uniform float u_noise_scale;
 uniform float u_threshold;
@@ -129,7 +130,8 @@ void main() {
 	float localNoiseScale = u_noise_scale * mix(1.0, u_mouse_noise_boost, mouseInfluence);
 	float localScale = u_scale * mix(1.0, u_mouse_scale_boost, mouseInfluence);
 
-	float noiseFactor = fbm3(vec3(aspectUv * localNoiseScale, u_time * 0.08));
+	vec2 noiseUv = aspectUv - vec2(0.0, u_scroll_offset);
+	float noiseFactor = fbm3(vec3(noiseUv * localNoiseScale, u_time * 0.08));
 	vec3 voronoiInput = vec3(noiseFactor) * localScale;
 	vec2 distances = voronoi3(voronoiInput);
 	float value;

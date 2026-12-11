@@ -20,6 +20,8 @@
 		indicatorFill?: number
 		indicatorRing?: number
 		indicatorAlpha?: number
+		parallax?: number
+		pointerTarget?: HTMLElement
 		pixelRatioCap?: number
 		onframe?: (stats: FrameStats) => void
 	}
@@ -36,6 +38,8 @@
 		indicatorFill = 0.35,
 		indicatorRing = 1,
 		indicatorAlpha = 0.92,
+		parallax = 0,
+		pointerTarget,
 		pixelRatioCap = 2,
 		onframe
 	}: Props = $props()
@@ -91,6 +95,7 @@
 
 	function setupRenderer(canvas: HTMLCanvasElement) {
 		let instance: WorleyRenderer | null = null
+		const target = pointerTarget ?? canvas
 		const visibilityObserver =
 			typeof IntersectionObserver !== "undefined"
 				? new IntersectionObserver(
@@ -117,9 +122,9 @@
 			instance?.setMouse({ x: 0, y: 0, active: false })
 		}
 
-		canvas.addEventListener("pointerenter", handlePointerEnter)
-		canvas.addEventListener("pointermove", handlePointerMove)
-		canvas.addEventListener("pointerleave", handlePointerLeave)
+		target.addEventListener("pointerenter", handlePointerEnter)
+		target.addEventListener("pointermove", handlePointerMove)
+		target.addEventListener("pointerleave", handlePointerLeave)
 		if (visibilityObserver) {
 			visibilityObserver.observe(canvas)
 		} else {
@@ -147,24 +152,25 @@
 					indicatorAlpha,
 					lightBackground,
 					enabled: shouldRender,
+					parallax,
 					pixelRatioCap,
 					onFrame: onframe
 				}
 			})
 
 			return () => {
-				canvas.removeEventListener("pointerenter", handlePointerEnter)
-				canvas.removeEventListener("pointermove", handlePointerMove)
-				canvas.removeEventListener("pointerleave", handlePointerLeave)
+				target.removeEventListener("pointerenter", handlePointerEnter)
+				target.removeEventListener("pointermove", handlePointerMove)
+				target.removeEventListener("pointerleave", handlePointerLeave)
 				visibilityObserver?.disconnect()
 				canvasVisible = false
 				instance?.destroy()
 				if (renderer === instance) renderer = null
 			}
 		} catch (e) {
-			canvas.removeEventListener("pointerenter", handlePointerEnter)
-			canvas.removeEventListener("pointermove", handlePointerMove)
-			canvas.removeEventListener("pointerleave", handlePointerLeave)
+			target.removeEventListener("pointerenter", handlePointerEnter)
+			target.removeEventListener("pointermove", handlePointerMove)
+			target.removeEventListener("pointerleave", handlePointerLeave)
 			visibilityObserver?.disconnect()
 			canvasVisible = false
 			toastError({
@@ -178,7 +184,8 @@
 <svelte:document bind:visibilityState />
 
 <div
-	class="relative h-full w-full mask-[linear-gradient(to_bottom,transparent,black_20%,black_50%,transparent)]"
+	class="relative h-full w-full"
+	class:mask-hero={parallax === 0}
 >
 	<canvas
 		{@attach setupRenderer}
@@ -186,3 +193,15 @@
 		aria-label="4D noise-driven Voronoi texture visualization"
 	></canvas>
 </div>
+
+<style>
+	.mask-hero {
+		mask-image: linear-gradient(
+			to bottom,
+			transparent,
+			black 20%,
+			black 50%,
+			transparent
+		);
+	}
+</style>
