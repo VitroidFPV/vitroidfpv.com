@@ -36,10 +36,12 @@
 	}
 
 	function collectHeadings(article: HTMLElement) {
-		const elements = [...article.querySelectorAll<HTMLHeadingElement>("h1, h2")]
+		const allElements = [
+			...article.querySelectorAll<HTMLHeadingElement>("h1, h2, h3, h4, h5, h6")
+		]
 		const usedIds: string[] = []
 
-		headings = elements.map((element) => {
+		for (const element of allElements) {
 			const title = element.textContent?.trim() ?? ""
 			const baseId = element.id || headingId(title)
 			let id = baseId
@@ -47,8 +49,14 @@
 			while (usedIds.includes(id)) id = `${baseId}-${suffix++}`
 			usedIds.push(id)
 			element.id = id
-			return { id, title, level: element.tagName === "H1" ? 1 : 2 }
-		})
+		}
+
+		const elements = allElements.filter((element) => element.matches("h1, h2"))
+		headings = elements.map((element) => ({
+			id: element.id,
+			title: element.textContent?.trim() ?? "",
+			level: element.tagName === "H1" ? 1 : 2
+		}))
 
 		const updateActiveHeading = () => {
 			const current = elements.findLast(
@@ -62,7 +70,7 @@
 		window.addEventListener("resize", updateActiveHeading)
 
 		if (location.hash) {
-			const target = elements.find(
+			const target = allElements.find(
 				(element) => `#${encodeURIComponent(element.id)}` === location.hash
 			)
 			target?.scrollIntoView()

@@ -136,7 +136,7 @@ A small quadcopter with ducted props, usually with a [65 or 75mm](#65-75-85mm) w
 A larger, heavy ducted quadcopter, most often running [2-3" propellers](#3-4-5), usually meant as a tool to carry an external HD camera slowly and safely around objects and people you do not want to damage. Not really all that fun to fly, and not great to learn on
 
 * ###### Toothpick:
-A small, lightweight quad, usually running [2-3" propellers](#3-4-5), with a [1S or 2S](#1s-2s---6s) battery. Great for small outdoor spaces - parks, backyards, etc
+A small, lightweight quad, usually running [2-3" propellers](#3-4-5), with a [1S or 2S](#1s-2s-6s) battery. Great for small outdoor spaces - parks, backyards, etc
 
 * ###### Micro quad:
 Used as a blanket term for all drones with a prop size below [4"](#3-4-5)
@@ -386,7 +386,7 @@ Power Distribution Board - A board that takes the battery voltage, and distribut
 All-In-One - A flight controller that has a built-in 4in1 [ESC](#esc). On smaller crafts they can also have a receiver and [VTX](#vtx) integrated as well - giving you a single board to run the entire craft
 
 * ###### Cam:
-Camera - The camera that is used to capture the video feed. Most often a [CMOS](#cmos-ccd) sensor, but can also have a [CCD](#cmos-ccd) sensor
+Camera - The camera that is used to capture the video feed. Most often a CMOS sensor, but can also have a CCD sensor
 
 * ###### Brushed:
 A motor that works by having brushes that make contact with the rotor to energize the coils in it to create a magnetic field that gets attracted to the magnets in the stator, making it spin. It's an older type of motor, and is not used anymore
@@ -563,7 +563,7 @@ F.Port is developed by FrSky, and combines SBUS and SmartPort into a single wire
 A protocol mainly used by FlySky and Turnigy with the same goal as SBUS - to control multiple servos and ESCs with one signal wire. Unlike SBUS it does not require an inverter to be used with a flight controller, and can support telemetry
 
 * ###### CRSF:
-Used by TBS for both of their prducts - Crossfire and Tracer, and also by [ELRS](#ELRS). It's a full control and telemetry protocol over two wires on a single [UART](#uart). Also used for radio-transmitter communication for TBS and ELRS systems
+Used by TBS for both of their prducts - Crossfire and Tracer, and also by [ELRS](#elrs). It's a full control and telemetry protocol over two wires on a single [UART](#uart). Also used for radio-transmitter communication for TBS and ELRS systems
 
 * ###### GHOST:
 Used and developed by ImmersionRC, it's a full control and telemetry protocol over two wires on a single [UART](#uart) for their Ghost system

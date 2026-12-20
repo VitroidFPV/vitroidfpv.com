@@ -116,13 +116,13 @@ Now that you know what to avoid and what to get, it's time to actually buy stuff
 
 	<Admonition type="tip" title="Sim Time">
 
-	At least 10 hours of sim time is recommended. This can vary from person to person, so if you feel like you're not making much progress, you can always do more. The more you practice, the better you'll get. If you want to know what sim to use, you can find a couple of recommendations in the [Sim FAQ](https://www.vitroidfpv.com/faq#sim)
+	At least 10 hours of sim time is recommended. This can vary from person to person, so if you feel like you're not making much progress, you can always do more. The more you practice, the better you'll get. If you want to know what sim to use, you can find a couple of recommendations in the [Sim FAQ](/faq?question=getting-started-sims)
 
 	</Admonition>
 
 2. The drone itself - Based on what your budget allows and what kind of flying you enjoy in the sim, you can go on to pick a drone that fits your needs.
 
-3. Tools, spare parts, and other accessories - You will need [tools](https://vitroidfpv.com/faq#tools) to build, maintain, and fix up your drone, and some [spare parts and other odd bits](https://vitroidfpv.com/faq#accessories) to replace broken ones if needed. Allow at least 50% of the cost of the drone for accessories and spares.
+3. Tools, spare parts, and other accessories - You will need [tools](/faq?question=building-assembly-tools) to build, maintain, and fix up your drone, and some [spare parts and other odd bits](/faq?question=building-materials) to replace broken ones if needed. Allow at least 50% of the cost of the drone for accessories and spares.
 
 4. Batteries and a charger - You can't fly without batteries, and you can't charge them without a charger. You'll need batteries for the controller in order to fly in a sim, and you will need them to actually fly the drone itself.
 
@@ -221,7 +221,7 @@ Assuming that you have bought everything, it's time to actually set it up. This 
 
 ## Verify that everything works
 
-* Charge up the radio and make sure that the sticks and other inputs work, and that it connects to your computer, optionally registering as a game controller. You can then open up a simulator, and get straight to practicing. My specific picks can be found in the [FAQ](https://www.vitroidfpv.com/faq/sim).
+* Charge up the radio and make sure that the sticks and other inputs work, and that it connects to your computer, optionally registering as a game controller. You can then open up a simulator, and get straight to practicing. My specific picks can be found in the [FAQ](/faq?question=getting-started-sims).
 
 * Plug the flight controller into your computer, and make sure that it connects to Betaflight and that the gyro works before soldering stuff if needed.
 
@@ -237,7 +237,7 @@ Most important for self-built quads, but at times even a pre-built quad will req
 
 This is where you will set up the quad to fly. You will need to set up your radio, flight controller, VTX, ESC, receiver, and goggles to have them all communicate properly and see where you're flying.
 
-* Radio - You will need to [bind](https://vitroidfpv.com/faq#receiverBind) your radio to your receiver, and [set up the mixes](https://vitroidfpv.com/faq#mixer) to include the switches and sliders that you want to use
+* Radio - You will need to bind your radio to your receiver, and set up the mixes to include the switches and sliders that you want to use
 
 * Flight controller - You will need to set up the FC to have the right settings for your quad. This usually involves setting up the receiver settings so that it can read the radio inputs, checking if the FC/ESC spins the motors in the right direction and order, and setting up the VTX so that the FC can control its settings like output power and frequency. With the necessary settings out of the way, you can go make the more personal changes such as OSD layout, modes, and PID tuning (if you understand what you're doing).
 
@@ -265,6 +265,6 @@ There are a few things that can cause your quad to not fly, and you should go th
 
 * Motors won't spin at all - Likely from the FC not being set up with the correct ESC protocol. It should be DShot300 or DShot600 for most setups
 
-* Motors won't slow down after applying throttle - This is likely because you don't have the props on, answered [here](https://vitroidfpv.com/faq#iTerm)
+* Motors won't slow down after applying throttle - This is likely because you don't have the props on, answered [here](/faq?question=betaflight-motors-wont-slow-down)
 
 * Motors spin up, but the quad doesn't move as expected (flips/spins) - Often because the motors are spinning in the wrong direction, the gyro being misaligned, or the props being on the wrong way. You can change the motors in the motors tab in Betaflight. While you're there, the FC also expects the motors to spin in a certain direction and order, make sure that's correct and if needed, change it. Don't forget to remove the props when messing about with motor settings. As for the gyro, you can change the offset in the Configuration tab
