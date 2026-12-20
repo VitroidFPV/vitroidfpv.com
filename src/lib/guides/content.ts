@@ -2,6 +2,7 @@ import type { Picture } from "@sveltejs/enhanced-img"
 import {
 	readMetadataRecord,
 	readOptionalArray,
+	readOptionalBoolean,
 	readOptionalString,
 	readRequiredNumber,
 	readRequiredString,
@@ -280,6 +281,8 @@ for (const [source, module] of Object.entries(partModules)) {
 			`Invalid metadata in "${source}": referenced image "${imageFilename}" was not found`
 		)
 	}
+
+	if (readOptionalBoolean(metadata, "visible", source) === false) continue
 
 	const title = readRequiredString(metadata, "title", source)
 	const rootConfig = guideRootConfigs[root]

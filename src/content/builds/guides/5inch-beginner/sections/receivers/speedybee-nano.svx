@@ -1,5 +1,6 @@
 ---
 title: SpeedyBee Nano
+visible: false
 url: https://www.speedybee.com/speedybee-nano-2-4g-2-4g-tcxo-915m-expresslrs-elrs-receiver/
 order: 8
 color: success

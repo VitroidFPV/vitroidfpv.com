@@ -201,7 +201,6 @@ Now going firmly into the high-end analog or digital setups, you'll find a range
 2. Goggles:
 	* [Skyzone Sky 04o Pro](https://www.skyzonefpv.com/collections/new/products/skyzone-sky04o-pro-oled-screen-fpv-goggle-with-1280-720-resolution-and-5-8g-receiver) ($339.99) - Likely the best slimline goggles that still make sense, any higher and I'd really consider going digital.
 	* [HDZero BoxPro](https://www.hd-zero.com/product-page/hdzero-boxpro-boxpro) ($299.99) - HDZero's budget box goggles that support both analog and HDZero video systems. Great option if you're looking to try out both systems, or even just analog on its own since the analog video receiver is pretty good.
-	* [HDZero Goggle](https://www.hd-zero.com/product-page/hdzero-goggle) ($599.99) - Great for HDZero, surprisingly good for analog. They have a deinterlacer for the video feed, giving it a very nice image quality.
 	* [HDZero Goggle 2](https://www.hd-zero.com/product-page/hdzero-goggle-2) ($649.99) - An improvement over their first gen goggles, bringing an integrated analog video receiver, WiFi connectivity and streaming, and better optics.
 	* [DJI Goggles N3](https://store.dji.com/product/dji-goggles-n3) ($229) - DJI's budget digital goggles, compatible only with the O4 system and limited to 60Hz. But for the price it seems fair.
 	* [DJI Goggles 3](https://store.dji.com/product/dji-goggles-3) ($499) - DJI's latest digital goggles, compatible with the O3 and O4 systems, going up to 100Hz.
