@@ -25,7 +25,7 @@ On 22nd December, a (seemingly) ex-employee of T-Motor announced on Facebook tha
 
 This is where most of my personal experience began. Around the first week of March, someone in a Discord server posted a pic of their newly built quad, and I noticed some motors that I have never seen before. I asked about the motors and found out that they were made by MEPSKING. I write about new products here on this site, and it seemed like a good opportunity to write about something new, so I and some others tried to look them up.
 
-I finally got a hold of their website and had a look around. Poking fun at the person who posted the build for selling out when I basically immediately found multiple pages describing different marketing advances like affiliate programs, free "review" units for an "influencer program", and sponsorship stuff. 
+I finally got a hold of their website and had a look around. Poking fun at the person who posted the build for selling out when I basically immediately found multiple pages describing different marketing advances like affiliate programs, free "review" units for an "influencer program", and sponsorship stuff.
 
 Just as an aside, I found it very amusing that the influencer page was just made entirely of images. What a web design nightmare right there.
 
@@ -47,15 +47,16 @@ Forum aside, it's just kinda weird and lacking in moderation. Generally not a bi
 
 This is where things get a bit more interesting. The blog features articles that are more than likely "official" posts - written by employees, and presented as official company statements, announcements, and tutorials. I'll list all the articles in the order they were posted, and then go through the offending ones one by one.
 
+As of December 2026, MEPSKING has rebranded to FPVWARE, and the posts discussed below have been removed or rewritten. The links now point only to archived copies from 2023, preserving the versions this article refers to.
+
 ### Stolen Content
 
 #### F1, F3, G4, F4, F7 And H7 Flight Controller
 
-* [Link](https://www.mepsking.com/blog/f1-f3-g4-f4-f7-and-h7-flight-controller.html)
-* [Archive](https://web.archive.org/web/20230529215316/https://www.mepsking.com/blog/f1-f3-g4-f4-f7-and-h7-flight-controller.html)
-* Original: [ProFPV](https://profpv.ru/mcu-poletnogo-kontrollera-raznovidnost/) - MCU полетного контроллера, разновидности: F1, F3, G4, F4, F7 и H7
-* Original posted on 6.10.2021
-* MEPS posted on 23.3.2023 by "Byron"
+- [Archive](https://web.archive.org/web/20230529215316/https://www.mepsking.com/blog/f1-f3-g4-f4-f7-and-h7-flight-controller.html)
+- Original: [ProFPV](https://profpv.ru/mcu-poletnogo-kontrollera-raznovidnost/) - MCU полетного контроллера, разновидности: F1, F3, G4, F4, F7 и H7
+- Original posted on 6.10.2021
+- MEPS posted on 23.3.2023 by "Byron"
 
 Literally the first article, and already an insight into what's to come. The excerpt shown is written in Russian, and the entire article seems to be a direct translation of the original source, a Russian FPV site. Pictured is the excerpt shown on the blog, and a comparison between the two articles, one translated by DeepL giving basically the same exact result as the MEPSKING article:
 
@@ -67,48 +68,44 @@ Literally the first article, and already an insight into what's to come. The exc
 
 </ImgGrid>
 
-So we have a first article that is just a direct translation of another article, and it's not even credited. Not a great start. 
+So we have a first article that is just a direct translation of another article, and it's not even credited. Not a great start.
 
 #### What is FPV VTX
 
-* [Link](https://www.mepsking.com/blog/fpv-transmitter.html)
-* [Archive](https://web.archive.org/web/20230529220610/https://www.mepsking.com/blog/fpv-transmitter.html)
-* Original: [WikiFPV](https://www.wikifpv.com/index.php/electronics/vtx) - VTX
-* MEPS posted on 27.3.2023 by "MEPSKING-BLOG"
+- [Archive](https://web.archive.org/web/20230529220610/https://www.mepsking.com/blog/fpv-transmitter.html)
+- Original: [WikiFPV](https://www.wikifpv.com/index.php/electronics/vtx) - VTX
+- MEPS posted on 27.3.2023 by "MEPSKING-BLOG"
 
 Here we have an article written by the official MEPS account for their blog site. It's a direct copy of the WikiFPV article. And when I say direct, I mean that the links in the MEPS article are still linking to the WikiFPV site. Like come on at least steal properly 🙄.
 
 #### What is FPV Radios
 
-* [Link](https://www.mepsking.com/blog/radios.html)
-* [Archive](https://web.archive.org/web/20230529221956/https://www.mepsking.com/blog/radios.html)
-* Original: [WikiFPV](https://wikifpv.com/index.php/electronics/radios) - Radio
-* MEPS posted on 27.3.2023 by "MEPSKING-BLOG"
+- [Archive](https://web.archive.org/web/20230529221956/https://www.mepsking.com/blog/radios.html)
+- Original: [WikiFPV](https://wikifpv.com/index.php/electronics/radios) - Radio
+- MEPS posted on 27.3.2023 by "MEPSKING-BLOG"
 
 Same thing as the previous article, just a direct copy of the WikiFPV article. Again, the links are still navigating to the WikiFPV site. It's embarrassing at this point.
 
 #### What is FPV Motors
 
-* [Link](https://www.mepsking.com/blog/motors.html)
-* [Archive](https://web.archive.org/web/20230529223110/https://www.mepsking.com/blog/motors.html)
-* Original: [WikiFPV](https://wikifpv.com/index.php/electronics/motors) - Motors
-* MEPS posted on 27.3.2023 by "MEPSKING-BLOG"
+- [Archive](https://web.archive.org/web/20230529223110/https://www.mepsking.com/blog/motors.html)
+- Original: [WikiFPV](https://wikifpv.com/index.php/electronics/motors) - Motors
+- MEPS posted on 27.3.2023 by "MEPSKING-BLOG"
 
 I'll give them some credit here, they at least bothered to change the images, and added their own motor specs... But it is still a copy of the WikiFPV article. No links to the original article this time, but still no crediting.
 
 #### How To Build A 6S FPV Racing Drone
 
-* [Link](https://www.mepsking.com/blog/how-to-build-a-6s-fpv-racing-drone.html)
-* [Archive](https://web.archive.org/web/20230529224415/https://www.mepsking.com/blog/how-to-build-a-6s-fpv-racing-drone.html)
-* Original: [RotorBuilds](https://rotorbuilds.com/build/16755) - TransTEC Laser S - How to build a 6S FPV Racer - by Whiffles
-* Original posted on 31.5.2019
-* MEPS posted on 27.3.2023 by "Luis"
+- [Archive](https://web.archive.org/web/20230529224415/https://www.mepsking.com/blog/how-to-build-a-6s-fpv-racing-drone.html)
+- Original: [RotorBuilds](https://rotorbuilds.com/build/16755) - TransTEC Laser S - How to build a 6S FPV Racer - by Whiffles
+- Original posted on 31.5.2019
+- MEPS posted on 27.3.2023 by "Luis"
 
 Here we get into an interesting situation. This article is still copied word for word from the RotorBuilds Build. But they do have a little thing at the bottom of the article:
 
 > Note: This article is from RotorBulids
 
-This was not originally there. I sadly didn't think to make an archive page back then, I didn't even think it would go this far. But why would they all of a sudden start "crediting" the original source (even though it's basically useless)? 
+This was not originally there. I sadly didn't think to make an archive page back then, I didn't even think it would go this far. But why would they all of a sudden start "crediting" the original source (even though it's basically useless)?
 
 Because this is one of the articles I publically called them out on! You can see the comment and their reply in [this](https://www.reddit.com/r/fpv/comments/12rdk6c/comment/jgx9ler/?context=3) Reddit thread. I mentioned only some of the articles they copied, not giving them an easy way out. If you don't want to read the whole thread, here's their reply:
 
@@ -118,46 +115,46 @@ They claim that the articles would be taken down if they were found to be copied
 
 #### How To Build A FPV Freestyle Drone
 
-* [Link](https://www.mepsking.com/blog/how-to-build-a-fpv-freestyle-drone.html)
-* [Archive](https://web.archive.org/web/20230530060721/https://www.mepsking.com/blog/how-to-build-a-fpv-freestyle-drone.html)
-* Original: [RotorBuilds](https://rotorbuilds.com/build/16210) - Wizard Killer X220HV Mark IV - 6S Freestyle on a Budget - by Whiffles
-* Original posted on 17.4.2019
-* MEPS posted on 27.3.2023 by "Luis"
+- [Archive](https://web.archive.org/web/20230530060721/https://www.mepsking.com/blog/how-to-build-a-fpv-freestyle-drone.html)
+- Original: [RotorBuilds](https://rotorbuilds.com/build/16210) - Wizard Killer X220HV Mark IV - 6S Freestyle on a Budget - by Whiffles
+- Original posted on 17.4.2019
+- MEPS posted on 27.3.2023 by "Luis"
 
 Pretty much the same thing as the previous article, just re-purposing an even older source. But this time they went as far as to put words into the original author's mouth - they replaced the recommended motors with their own:
 
 Original:
-> Here are some of the improvements:
-> * Higher quality EMAX ECO 2306 1700kv motors
-> * Foxeer's top-of-the-line Falkor mini camera
-> * Eachine 25mw-1000mw Leaf VTX with microphone  
 
+> Here are some of the improvements:
+>
+> - Higher quality EMAX ECO 2306 1700kv motors
+> - Foxeer's top-of-the-line Falkor mini camera
+> - Eachine 25mw-1000mw Leaf VTX with microphone
 
 MEPS:
+
 > Here are some of the improvements:
-> * Higher quality MEPSKING SZ 2306 1750kv motors
-> * Foxeer’s top-of-the-line Falkor mini camera
-> * Eachine 25mw-1000mw Leaf VTX with microphone
+>
+> - Higher quality MEPSKING SZ 2306 1750kv motors
+> - Foxeer’s top-of-the-line Falkor mini camera
+> - Eachine 25mw-1000mw Leaf VTX with microphone
 
 Like it's one thing to copy the entire article, but to change the original author's recommendations to your own is just way worse. They know damn well what they are doing.
 
 #### 3″ Build Naked Vista, Super-Low Filters
 
-* [Link](https://www.mepsking.com/blog/3-build-naked-vista-super-low-filters-flight.html)
-* [Archive](https://web.archive.org/web/20230530063605/https://www.mepsking.com/blog/3-build-naked-vista-super-low-filters-flight.html)
-* Original: [RotorBuilds](https://rotorbuilds.com/build/30612) - Li'l Grim Reaper SR --- 4S, 3" Build - Naked Vista, super-low filters - by MamaJOE
-* Original posted on 11.1.2023
-* MEPS posted on 27.3.2023 by "Luis"
+- [Archive](https://web.archive.org/web/20230530063605/https://www.mepsking.com/blog/3-build-naked-vista-super-low-filters-flight.html)
+- Original: [RotorBuilds](https://rotorbuilds.com/build/30612) - Li'l Grim Reaper SR --- 4S, 3" Build - Naked Vista, super-low filters - by MamaJOE
+- Original posted on 11.1.2023
+- MEPS posted on 27.3.2023 by "Luis"
 
 The same thing, they just removed the original author's video showcase.
 
 #### Radiomaster Zorro Max: Facelift or True Upgrade?
 
-* [Link](https://www.mepsking.com/blog/radiomaster-zorro-max-facelift.html)
-* [Archive](https://web.archive.org/web/20230530062917/https://www.mepsking.com/blog/radiomaster-zorro-max-facelift.html)
-* Original: [FirstQuadcopter](https://www.firstquadcopter.com/accessories/remote-controller-transmitter/radiomaster-zorro-max-facelift-of-true-upgrade/) - Radiomaster Zorro Max: Facelift or True Upgrade?
-* Original posted on 17.3.2023
-* MEPS posted on 28.3.2023 by "Luis"
+- [Archive](https://web.archive.org/web/20230530062917/https://www.mepsking.com/blog/radiomaster-zorro-max-facelift.html)
+- Original: [FirstQuadcopter](https://www.firstquadcopter.com/accessories/remote-controller-transmitter/radiomaster-zorro-max-facelift-of-true-upgrade/) - Radiomaster Zorro Max: Facelift or True Upgrade?
+- Original posted on 17.3.2023
+- MEPS posted on 28.3.2023 by "Luis"
 
 This is a weird middle ground. FirstQuadcopter is apparently a MEPSKING partner. MEPS has copied other articles from their site as well. But those were posted by people within the FirstQuadcopter staff. So I'll assume they got official permission for that, even though there was no credit given. But the original article that they copied here was written by a seemingly third-party author posting on FirstQuadcopter. Doubt they got permission for this one.
 
@@ -167,23 +164,22 @@ After I called them out on copying other articles, it seemed like they were writ
 
 #### What’s Best FPV Drone Simulator for Beginner 2023
 
-* [Link](https://www.mepsking.com/blog/whats-best-fpv-drone-simulator-for-beginner-2023.html)
-* [Archive](https://web.archive.org/web/20230530073230/https://www.mepsking.com/blog/best-fpv-drone-simulators-for-beginner-2023.html)
-* MEPS posted on 14.4.2023 by "Luis"
+- [Archive](https://web.archive.org/web/20230530073230/https://www.mepsking.com/blog/best-fpv-drone-simulators-for-beginner-2023.html)
+- MEPS posted on 14.4.2023 by "Luis"
 
 The article lists different simulators, with mostly accurate, subjective, and maybe questionable info. But of course, it's not without obvious flaws:
 
 > Betaflight Simulator:
-> * Pros: A free FPV drone simulator with stable performance and a realistic physics simulation engine. Offers a wide selection of aircraft and scenarios, allowing users to practice and test basic flights.
-> * Cons: Graphics are relatively rudimentary, not as high quality as other high-end simulators with high-quality graphics and scenarios. Limited to basic flight practice and testing, lacks the variety of flight scenarios and drone options of other high-end simulators. Does not offer multiplayer online games.
+>
+> - Pros: A free FPV drone simulator with stable performance and a realistic physics simulation engine. Offers a wide selection of aircraft and scenarios, allowing users to practice and test basic flights.
+> - Cons: Graphics are relatively rudimentary, not as high quality as other high-end simulators with high-quality graphics and scenarios. Limited to basic flight practice and testing, lacks the variety of flight scenarios and drone options of other high-end simulators. Does not offer multiplayer online games.
 
 There is no such thing as a "Betaflight Simulator". The closest thing that may even come close would be SITL (Software In The Loop) is a system to simulate crafts without real hardware. It's generally only used for development.
 
 #### Best FPV Goggles 2023 Buyer’s Guide
 
-* [Link](https://www.mepsking.com/blog/the-best-fpv-goggles-2023-buyers-guide.html)
-* [Archive](https://web.archive.org/web/20230530071204/https://www.mepsking.com/blog/the-best-fpv-goggles-2023-buyers-guide.html)
-* MEPS posted on 20.4.2023 by "Luis"
+- [Archive](https://web.archive.org/web/20230530071204/https://www.mepsking.com/blog/the-best-fpv-goggles-2023-buyers-guide.html)
+- MEPS posted on 20.4.2023 by "Luis"
 
 On the surface this article already stands out, just by having a semblance of structure, and actually good English. It may look ok at first, but then we see things like:
 
@@ -221,9 +217,8 @@ Overall, the straight-up misinformation in this article is just insane and can l
 
 #### How to Pick the Best 5inch FPV Racing Drone Kit
 
-* [Link](https://www.mepsking.com/blog/how-to-pick-the-best-5inch-fpv-racing-drone-kit.html)
-* [Archive](https://web.archive.org/web/20230530074625/https://www.mepsking.com/blog/how-to-pick-the-best-5inch-fpv-racing-drone-kit.html)
-* MEPS posted on 17.5.2023 by "Luis"
+- [Archive](https://web.archive.org/web/20230530074625/https://www.mepsking.com/blog/how-to-pick-the-best-5inch-fpv-racing-drone-kit.html)
+- MEPS posted on 17.5.2023 by "Luis"
 
 Not a lot in here, I'll just point out this:
 
@@ -237,11 +232,11 @@ Not a lot in here, I'll just point out this:
 
 Recently, [this video](https://www.youtube.com/watch?v=Em06jzXiPJk) from Chris Rosser has gotten a lot of feedback about how MEPSKING handles the contract work with influencers and all the different things they require. I talked to multiple people who have received this contract, and they all had similar experiences:
 
-* The creator is to provide MEPS with the review media before release
-* MEPS requests the right to influence the content of the review
-* The creator cannot post the piece of media without approval from MEPS
-* The creator cannot "damage the reputation" - the review must be positive
-* MEPS would own of the rights to the review media
+- The creator is to provide MEPS with the review media before release
+- MEPS requests the right to influence the content of the review
+- The creator cannot post the piece of media without approval from MEPS
+- The creator cannot "damage the reputation" - the review must be positive
+- MEPS would own of the rights to the review media
 
 And these are only some of the different requirements. Overall, it's seemingly very restritve compared to most other maufacturers I've seen.
 
@@ -249,7 +244,7 @@ And these are only some of the different requirements. Overall, it's seemingly v
 
 In over 4 years of being in the hobby, I haven't ever seen a company that is so blatant in their attempts to copy, steal, and just not care about the actual community. I have been managing this site for over 2 years now, writing a lot of educational content out of my own time and wallet. It just hits really hard, as I know how much work goes into making content like this. And to see it stolen for SEO and false advertising really sucks.
 
-There are good ways to operate as a new manufacturer, there's no need for any of this. There are other brands that were once in the same situation as MEPS - AxisFlying and FlyFish immediately come to mind. Axis split from T-Motor much like MEPS did, and FlyFish has at least one person from iFlight.  
+There are good ways to operate as a new manufacturer, there's no need for any of this. There are other brands that were once in the same situation as MEPS - AxisFlying and FlyFish immediately come to mind. Axis split from T-Motor much like MEPS did, and FlyFish has at least one person from iFlight.
 But both of these companies went with a much "calmer" approach, and now at this point, they're both pretty well known and have a good reputation. The actual hardware that MEPS is making seems to be at least somewhat ok, as seen in Chris' video. Word of mouth is a powerful thing, I'm sure they could've gotten a lot of traction if they just went with a more honest approach.
 
 # What can we do?
