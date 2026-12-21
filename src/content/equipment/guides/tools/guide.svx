@@ -1,8 +1,8 @@
 ---
 title: Tools
-subtitle: asd
+subtitle: Everything you'll need on your bench or backpack
 color: success
-seoDescription: Everything you'll need on your bench or backpack
+seoDescription: Soldering irons, screwdrivers of all kinds, measuring tools and devices, and anything else you'll need on your bench or backpack.
 ---
 
-Cameras, goggles, antennas, video receivers, and any other misc accessories for all of your video equipment. Can't have FPV without the "view" part.
+Even though you might be able to get away with just a screwdriver set for your first build, it's best to get a full tool kit to avoid any surprises. This guide covers everything from basic tools to more specialized equipment.
