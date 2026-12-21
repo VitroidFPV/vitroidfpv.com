@@ -1,6 +1,6 @@
 ---
 title: 5" Advanced
-price: "~$350"
+price: WIP
 order: 3
 href: /builds/5inch-advanced
 model: flipmode

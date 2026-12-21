@@ -1,6 +1,6 @@
 ---
 title: 5" Race
-price: "~$300"
+price: WIP
 order: 2
 href: /builds/5inch-race
 model: dito

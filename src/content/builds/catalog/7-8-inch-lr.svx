@@ -1,6 +1,6 @@
 ---
 title: 7-8" LR
-price: "~$350"
+price: WIP
 order: 4
 href: /builds/7-8inch-lr
 model: mario8
