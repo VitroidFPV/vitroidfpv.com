@@ -1,0 +1,26 @@
+---
+title: Tools
+price: WIP
+order: 2
+href: /equipment/tools
+description: Everything you'll need on your bench or backpack
+seoDescription: Soldering irons, screwdrivers of all kinds, measuring tools and devices, and anything else you'll need on your bench or backpack.
+model: pinecil
+color: success
+layout: sections
+specs:
+  - title: Soldering Irons
+    description: Portable & Stations
+    icon: solderingIron
+  - title: Screwdrivers
+    description: Manual & Electric
+    icon: screwdriver
+  - title: Measuring Tools
+    description: Analog & Digital
+    icon: ruler
+  - title: Safety Tools
+    description: Protection
+    icon: lifeBuoy
+---
+
+Soldering irons, screwdrivers of all kinds, measuring tools and devices, and anything else you'll need on your bench or backpack.

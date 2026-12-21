@@ -5,9 +5,12 @@ import {
 	Weight,
 	RectangleGoggles,
 	Antenna,
-	Cpu
+	Cpu,
+	Screwdriver,
+	LifeBuoy
 } from "@lucide/svelte"
 import type { Component } from "svelte"
+import SolderingIron from "./SolderingIron.svelte"
 
 export type BuildCatalogIcon = Component<{ class?: string }>
 
@@ -18,7 +21,10 @@ export const buildCatalogIcons = {
 	signal: SignalHigh,
 	goggles: RectangleGoggles,
 	antenna: Antenna,
-	cpu: Cpu
+	cpu: Cpu,
+	screwdriver: Screwdriver,
+	lifeBuoy: LifeBuoy,
+	solderingIron: SolderingIron
 } as const satisfies Record<string, BuildCatalogIcon>
 
 export type BuildCatalogIconId = keyof typeof buildCatalogIcons

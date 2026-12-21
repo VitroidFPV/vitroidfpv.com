@@ -38,6 +38,13 @@ export const buildCatalogModels = {
 		targetSize: BUILD_CATALOG_MODEL_TARGET_SIZE,
 		rotation: [Math.PI / 8, 0, 0] as BuildCatalogModelRotation,
 		autoRotateSpeed: BUILD_CATALOG_MODEL_AUTO_ROTATE_SPEED
+	},
+	pinecil: {
+		path: "/models/gear/pinecil.glb",
+		nodeName: "pinecil",
+		targetSize: BUILD_CATALOG_MODEL_TARGET_SIZE,
+		rotation: [Math.PI / -8, 0, 0] as BuildCatalogModelRotation,
+		autoRotateSpeed: BUILD_CATALOG_MODEL_AUTO_ROTATE_SPEED
 	}
 } as const
 
