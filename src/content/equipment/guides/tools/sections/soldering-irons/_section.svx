@@ -1,0 +1,5 @@
+---
+title: Soldering Irons
+order: 1
+---
+Everything here should be more than solid. A good soldering iron is pretty cheap nowadays, there's no reason to get something non-adjustable, or worse yet with a bent wire tip. Don't mangle your precious electronics with a crappy tool!

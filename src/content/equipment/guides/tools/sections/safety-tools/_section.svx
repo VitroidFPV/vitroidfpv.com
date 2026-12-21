@@ -1,0 +1,5 @@
+---
+title: Safety Tools
+order: 4
+---
+Protect yourself and your electronics from any potential accidents.
