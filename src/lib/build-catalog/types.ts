@@ -5,7 +5,7 @@ import type { BuildCatalogModel } from "./models"
 
 export type BuildCatalogSpec = {
 	title: string
-	description: string
+	description?: string
 	icon?: BuildCatalogIcon
 }
 
@@ -20,6 +20,7 @@ export type BuildCatalogEntry = {
 	seoDescription?: string
 	model: BuildCatalogModel | null
 	accent: BuildCatalogAccent
+	layout: "specs" | "sections"
 	specs: BuildCatalogSpec[]
 	Summary: Component
 }

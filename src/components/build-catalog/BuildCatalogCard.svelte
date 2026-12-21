@@ -18,22 +18,38 @@
 
 {#snippet featureItem(
 	featureTitle: string,
-	description: string,
+	description: string | undefined,
 	barClass: string,
 	Icon?: Component<{ class?: string }>
 )}
 	<div class="flex gap-2">
 		<div class="h-full w-1 rounded-full {barClass} shrink-0"></div>
 		<div class="flex min-w-0 flex-col gap-0 wrap-anywhere lg:gap-2">
-			<div class="flex items-center gap-1 text-surface-600-400">
-				{#if Icon}
-					<Icon class="size-3 lg:size-5" />
+			{#if entry.layout === "sections"}
+				<h4
+					class="flex items-center gap-2 text-sm font-bold xl:text-lg 2xl:text-xl"
+				>
+					{#if Icon}
+						<Icon class="size-4 shrink-0 lg:size-5" />
+					{/if}
+					{featureTitle}
+				</h4>
+				{#if description}
+					<p class="text-xs text-surface-600-400 xl:text-sm 2xl:text-base">
+						{description}
+					</p>
 				{/if}
-				<h4 class="text-xs 2xl:text-sm">{featureTitle}</h4>
-			</div>
-			<p class="text-sm font-bold xl:text-lg 2xl:text-xl">
-				{description}
-			</p>
+			{:else}
+				<div class="flex items-center gap-1 text-surface-600-400">
+					{#if Icon}
+						<Icon class="size-3 lg:size-5" />
+					{/if}
+					<h4 class="text-xs 2xl:text-sm">{featureTitle}</h4>
+				</div>
+				<p class="text-sm font-bold xl:text-lg 2xl:text-xl">
+					{description}
+				</p>
+			{/if}
 		</div>
 	</div>
 {/snippet}

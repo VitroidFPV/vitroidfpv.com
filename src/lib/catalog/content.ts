@@ -91,6 +91,12 @@ const records = Object.entries(modules)
 		const root = getCatalogRoot(source)
 		const rootConfig = catalogRootConfigs[root]
 		const metadata = readMetadataRecord(module.metadata, source)
+		const layout = readOptionalString(metadata, "layout", source) ?? "specs"
+		if (layout !== "specs" && layout !== "sections") {
+			throw new Error(
+				`Invalid metadata in "${source}": unknown catalog layout "${layout}"`
+			)
+		}
 		const specs: BuildCatalogSpec[] = readRequiredArray(
 			metadata,
 			"specs",
@@ -100,7 +106,10 @@ const records = Object.entries(modules)
 			const spec = readMetadataRecord(rawSpec, specSource)
 			return {
 				title: readRequiredString(spec, "title", specSource),
-				description: readRequiredString(spec, "description", specSource),
+				description:
+					layout === "sections"
+						? readOptionalString(spec, "description", specSource)
+						: readRequiredString(spec, "description", specSource),
 				icon: resolveBuildCatalogIcon(
 					readOptionalString(spec, "icon", specSource),
 					specSource
@@ -127,6 +136,7 @@ const records = Object.entries(modules)
 				readOptionalString(metadata, "color", source),
 				source
 			),
+			layout,
 			specs,
 			Summary: module.default
 		}
