@@ -124,8 +124,6 @@ const records = Object.entries(modules)
 			order: readRequiredNumber(metadata, "order", source),
 			image: readOptionalString(metadata, "image", source),
 			href: readOptionalString(metadata, "href", source),
-			description: readOptionalString(metadata, "description", source),
-			seoDescription: readOptionalString(metadata, "seoDescription", source),
 			model: resolveBuildCatalogModel(
 				readOptionalString(metadata, "model", source),
 				rootConfig.defaultModelId !== undefined &&
@@ -145,15 +143,15 @@ const records = Object.entries(modules)
 		if (typeof rawSource !== "string") {
 			throw new Error(`Could not read catalog content from "${source}"`)
 		}
+		const body = svxToPlainText(rawSource)
 
 		const searchDocument = createSearchDocument({
 			id: catalogSearchDocumentId(rootConfig.collection, entry.slug),
 			title: entry.title,
-			description: entry.seoDescription ?? entry.description ?? "",
-			body: svxToPlainText(rawSource),
+			description: body,
+			body,
 			keywords: [
 				entry.price,
-				entry.description,
 				...entry.specs.flatMap((spec) => [spec.title, spec.description])
 			]
 				.filter(Boolean)

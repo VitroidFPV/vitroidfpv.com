@@ -16,8 +16,6 @@ export type BuildCatalogEntry = {
 	order: number
 	image?: string
 	href?: string
-	description?: string
-	seoDescription?: string
 	model: BuildCatalogModel | null
 	accent: BuildCatalogAccent
 	layout: "specs" | "sections"
