@@ -1,0 +1,8 @@
+---
+title: FNIRSI HS-02
+url: https://www.fnirsi.com/products/hs-02?variant=45192934850778
+order: 3
+color: warning
+price: $38.99
+image: fnirsi-hs-02.jpg
+---

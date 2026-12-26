@@ -1,0 +1,8 @@
+---
+title: FlyFishRC 7in1 Hex Kit
+url: https://www.flyfish-rc.com/products/flyfishrc-7-in-1-fpv-hex-screwdriver-kit
+order: 2
+color: success
+price: $19.99
+image: flyfishrc-7in1-hex-kit.jpg
+---

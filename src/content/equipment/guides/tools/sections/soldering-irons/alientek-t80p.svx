@@ -1,0 +1,8 @@
+---
+title: Alientek T80P
+url: https://www.aliexpress.com/item/1005007861373640.html
+order: 4
+color: warning
+price: $46
+image: alientek-t80p.webp
+---

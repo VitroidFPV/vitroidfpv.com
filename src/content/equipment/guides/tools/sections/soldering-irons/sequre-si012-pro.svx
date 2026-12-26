@@ -1,0 +1,8 @@
+---
+title: Sequre SI012 Pro
+url: https://sequremall.com/products/sequre-si012-pro-intelligent-oled-electric-soldering-iron-with-adjustable-sensitivity-and-built-in-buzzer-for-t12-ts-soldering-iron-tips-supports-pd3-0-qc2-0-dc5525-power-supply?variant=41917496000700
+order: 2
+color: success
+price: $28
+image: sequre-si012-pro.jpg
+---
