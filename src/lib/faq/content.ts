@@ -16,6 +16,7 @@ import type { Component } from "svelte"
 
 export type FaqQuestion = {
 	id: string
+	sectionSlug: string
 	slug: string
 	title: string
 	description: string
@@ -107,6 +108,7 @@ for (const [source, module] of Object.entries(questionModules)) {
 	const description = createFaqQuestionDescription(questionSource)
 	section.questions.push({
 		id,
+		sectionSlug,
 		slug,
 		title,
 		description,
