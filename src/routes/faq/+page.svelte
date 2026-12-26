@@ -186,12 +186,11 @@
 								onclose={() => (editingKey = null)}
 							/>
 						{:else}
-							<Accordion.Item value={question.id}>
-								<span
-									id={question.id}
-									class="pointer-events-none block h-0 scroll-mt-32"
-									aria-hidden="true"
-								></span>
+							<Accordion.Item
+								value={question.id}
+								id={question.id}
+								class="scroll-mt-32"
+							>
 								<h3 class="group flex items-center gap-1">
 									<Accordion.ItemTrigger
 										class="flex flex-1 items-center justify-between gap-2 font-bold data-[state=open]:bg-primary-500/10 data-[state=open]:text-primary-500"
@@ -203,20 +202,6 @@
 											/>
 										</Accordion.ItemIndicator>
 									</Accordion.ItemTrigger>
-									{#if showDevUi}
-										<button
-											type="button"
-											aria-label="Edit question"
-											class="shrink-0 rounded-full p-2 text-surface-500 transition-colors hover:bg-primary-500/10 hover:text-primary-500"
-											onclick={(event) => {
-												event.stopPropagation()
-												ensureQuestionOpen(section.id, question.id)
-												editingKey = `question:${question.id}`
-											}}
-										>
-											<Pencil class="size-5" />
-										</button>
-									{/if}
 									<button
 										type="button"
 										aria-label="Copy link to this question"
@@ -238,6 +223,20 @@
 											<ClipboardPlus class="size-5" />
 										{/if}
 									</button>
+									{#if showDevUi}
+										<button
+											type="button"
+											aria-label="Edit question"
+											class="shrink-0 rounded-full p-2 text-surface-500 transition-colors hover:bg-primary-500/10 hover:text-primary-500"
+											onclick={(event) => {
+												event.stopPropagation()
+												ensureQuestionOpen(section.id, question.id)
+												editingKey = `question:${question.id}`
+											}}
+										>
+											<Pencil class="size-5" />
+										</button>
+									{/if}
 								</h3>
 								<Accordion.ItemContent>
 									{#snippet element(

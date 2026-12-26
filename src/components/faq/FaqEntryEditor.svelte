@@ -471,7 +471,7 @@
 			bind:value={body}
 			{rows}
 			spellcheck="false"
-			class="{fieldClass} body-field {proseClass} w-full resize-y font-normal"
+			class="{fieldClass} body-field {proseClass} block w-full resize-y font-normal"
 			{placeholder}></textarea>
 	{/if}
 {/snippet}
@@ -489,36 +489,39 @@
 		Add {kind}
 	</button>
 {:else if kind === "section"}
-	<div class="flex flex-col gap-2">
-		<div class="flex items-start justify-between gap-2">
+	<div class="flex items-start justify-between gap-2">
+		<div class="min-w-0 flex-1">
 			<input
 				type="text"
 				bind:value={title}
 				oninput={handleTitleInput}
 				spellcheck="false"
-				class="{fieldClass} min-w-0 flex-1 text-2xl font-bold text-primary-500"
+				class="{fieldClass} block w-full text-2xl font-bold text-primary-500"
 				placeholder="Section title"
 			/>
-			{@render actionBar()}
+			{@render bodyEditor(
+				"faq prose max-w-none text-surface-600-400 min-h-[1.5em]",
+				1,
+				"Section description (Markdown / SVX)"
+			)}
 		</div>
-		{@render bodyEditor(
-			"faq prose max-w-none text-surface-600-400 min-h-[2.5em]",
-			2,
-			"Section description (Markdown / SVX)"
-		)}
+		{@render actionBar()}
 	</div>
 {:else}
-	<div class="flex flex-col gap-2">
+	<div
+		id={question?.id}
+		class="flex scroll-mt-32 flex-col gap-2"
+	>
 		<div class="flex items-center gap-1">
 			<div
-				class="flex flex-1 items-center rounded-base bg-primary-500/10 px-4 py-2 font-bold text-primary-500"
+				class="flex flex-1 items-center rounded-base bg-primary-500/10 px-4 py-2 font-bold text-primary-500 ring-1 ring-primary-500/25 focus-within:bg-primary-500/15 focus-within:ring-2 focus-within:ring-primary-500/50"
 			>
 				<input
 					type="text"
 					bind:value={title}
 					oninput={handleTitleInput}
 					spellcheck="false"
-					class="{fieldClass} min-w-0 flex-1 font-bold text-primary-500"
+					class="min-w-0 flex-1 border-0 bg-transparent p-0 font-bold text-primary-500 outline-none placeholder:text-primary-500/50"
 					placeholder="Question title"
 				/>
 			</div>
@@ -530,8 +533,8 @@
 			></div>
 			<div class="min-w-0 flex-1 px-4 py-2">
 				{@render bodyEditor(
-					"md faq prose max-w-none min-h-32",
-					6,
+					"md faq prose max-w-none min-h-[1.5em]",
+					1,
 					"Answer content (Markdown / SVX)"
 				)}
 			</div>
